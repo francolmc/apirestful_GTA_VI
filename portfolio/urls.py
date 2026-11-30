@@ -7,6 +7,7 @@ from . import api # desde la raiz de la app importamos el archiv api.py
 router = DefaultRouter()
 router.register('categorias', api.CategoriaViewSet, basename='categoria')
 router.register('tecnologias', api.TecnologiaViewSet, basename='tecnologia')
+router.register('proyectos', api.ProtectoViewSet, basename='proyecto')
 
 urlpatterns = [
     path('', include(router.urls)),
