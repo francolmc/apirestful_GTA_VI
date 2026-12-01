@@ -43,7 +43,7 @@ class ProtectoViewSet(viewsets.ModelViewSet):
     serializer_class = ProyectoSerializer
 
     def get_queryset(self):
-        queryset = Proyecto.objects.select_related('categoria').prefetch_related('tecnologia')
+        queryset = Proyecto.objects.select_related('categoria').prefetch_related('tecnologias')
 
         categoria = self.request.query_params.get('categoria')
         if categoria and categoria.isdigit():

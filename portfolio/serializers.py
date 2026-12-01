@@ -43,6 +43,10 @@ class UsuarioSerializer(serializers.ModelSerializer):
         fields = ["id", "username", "email"]
 
 class ProyectoSerializer(serializers.ModelSerializer):
+    categoria_detalle = CategoriaSerializer(source='categoria', read_only=True)
+    tecnologias_detalle = TecnologiaSerializer(source='tecnologias', many=True, read_only=True)
+
     class Meta:
         model = Proyecto
-        fields = '__all__'
+        fields = ['id', 'titulo', 'descripcion', 'categoria', 
+                  'categoria_detalle', 'tecnologias', 'tecnologias_detalle']
